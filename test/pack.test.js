@@ -97,7 +97,7 @@ test('empty files', async () => {
 test('a large file is packed without reading it into memory at once', async () => {
   const a = app();
   const big = path.join(a.settings.input, 'big.bin');
-  const size = 150 * 1024 * 1024 + 7;
+  const size = 256 * 1024 * 1024 + 7;
   const part = crypto.randomBytes(1024 * 1024);
   const fd = fs.openSync(big, 'w');
   for (let i = 0; i < size; i += part.length) fs.writeSync(fd, part, 0, Math.min(part.length, size - i));
@@ -105,9 +105,10 @@ test('a large file is packed without reading it into memory at once', async () =
   const script = `require(${JSON.stringify(path.resolve(__dirname, '../src'))}).pack(${JSON.stringify(a.settings)}).then(() => console.log(process.resourceUsage().maxRSS))`;
   const kb = Number(execFileSync(process.execPath, ['-e', script], { encoding: 'utf8' }));
   const p = read(a.settings.output);
-  assert.equal(p.map.get('app\\big.bin').length, 2401);
+  assert.equal(p.map.get('app\\big.bin').length, 4097);
   assert.ok(p.files.get('app/big.bin').equals(fs.readFileSync(big)));
-  assert.ok(kb < 150 * 1024, `used ${Math.round(kb / 1024)} MB of memory`);
+  // Usually 110 to 160 MB, whatever the size of the file. Holding the file in memory would take more than 256 MB.
+  assert.ok(kb < 220 * 1024, `used ${Math.round(kb / 1024)} MB of memory`);
 });
 
 test('the same input gives the same package', async () => {
