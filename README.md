@@ -15,10 +15,10 @@ Windows app, and this tool turns that folder into an `.msix` package, the format
 
 ## Install
 
-Node.js 20.15 or newer, or 22.2 or newer. The tool is not on npm yet, so install it from here:
+Node.js 20.15 or newer, or 22.2 or newer.
 
 ```bash
-npm install --save-dev github:nirajuctech/folder-to-msix
+npm install --save-dev folder-to-msix
 npx folder-to-msix --help
 ```
 
