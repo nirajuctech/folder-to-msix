@@ -4,7 +4,7 @@ Packs a folder with a Windows app into an MSIX package, on macOS, Linux or Windo
 no Windows SDK, no virtual machine, no other packages.
 
 It is made for Electron: `electron-builder --win dir` and Electron Forge's `package` leave a folder with the finished
-Windows app, and this tool turns that folder into the `.msix` that the Microsoft Store takes.
+Windows app, and this tool turns that folder into an `.msix` package, the format that the Microsoft Store uses.
 
 [![check](https://github.com/nirajuctech/folder-to-msix/actions/workflows/check.yml/badge.svg)](https://github.com/nirajuctech/folder-to-msix/actions/workflows/check.yml)
 
