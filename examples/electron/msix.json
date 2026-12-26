@@ -1,0 +1,16 @@
+{
+  "input": "dist/win-unpacked",
+  "output": "dist/Example-App-1.0.0-x64.msix",
+  "identityName": "ExampleCompany.ExampleApp",
+  "publisher": "CN=Example Company",
+  "publisherDisplayName": "Example Company",
+  "version": "1.0.0",
+  "displayName": "Example App",
+  "description": "A window with one sentence.",
+  "executable": "Example App.exe",
+  "icons": {
+    "square44": "icons/square44.png",
+    "square150": "icons/square150.png",
+    "store": "icons/store.png"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.msix
+*.part
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+.env*
+.DS_Store
+logs/

@@ -1,0 +1,85 @@
+name: check
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  pack:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Build the Windows folder of the example app
+        working-directory: examples/electron
+        run: |
+          npm ci
+          npm run folder
+      - name: Add files with odd names, and note the sums of all files
+        run: |
+          node test/odd-names.js examples/electron/dist/win-unpacked
+          node test/sums.js examples/electron/dist/win-unpacked > examples/electron/dist/sums.txt
+      - name: Pack
+        working-directory: examples/electron
+        run: npm run msix
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.os }}
+          path: |
+            examples/electron/dist/*.msix
+            examples/electron/dist/sums.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  # Microsoft's tools judge the packages that were made on the other two systems.
+  windows:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        from: [ubuntu-latest, macos-latest]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: package-${{ matrix.from }}
+          path: package
+      - name: Open the package with makeappx and compare every file
+        shell: pwsh
+        run: test/windows.ps1 -Package (Get-Item package/*.msix).FullName -Sums package/sums.txt
+      # Windows PowerShell, because the commands for packages and certificates belong to it.
+      - name: Sign, install, start and remove the app
+        shell: powershell
+        run: test/windows.ps1 -Package (Get-Item package/*.msix).FullName -Install
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: logs-${{ matrix.from }}
+          path: logs
+          retention-days: 7

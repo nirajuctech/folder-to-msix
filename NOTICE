@@ -1,0 +1,39 @@
+This project contains rules and tables taken from the MSIX SDK
+(https://github.com/microsoft/msix-packaging), rewritten in JavaScript:
+
+- src/names.js: the characters that are percent-encoded in a package, and the
+  names that a package may not contain (Encoding.cpp, FileNameValidation.cpp)
+- src/types.js: content types by file extension, and which files are stored
+  without compression (ContentType.cpp)
+- src/options.js: the allowed form of the package name, publisher, version and
+  application id (AppxManifestTypes.xsd)
+- src/writer.js: the order of the files in a package, the 64 KB blocks, the
+  block map and the zip64 ending (AppxPackageWriter.cpp,
+  AppxBlockMapWriter.cpp, ContentTypeWriter.cpp, ZipObjectWriter.cpp)
+
+No file was copied, but the project follows that code closely, so its licence
+is included here:
+
+Copyright (c) 2018 Microsoft Corporation.
+All Rights Reserved
+
+MIT License
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This project is not made, supported or endorsed by Microsoft.

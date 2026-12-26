@@ -1,0 +1,14 @@
+{
+  "name": "folder-to-msix",
+  "version": "0.1.0",
+  "description": "Packs a Windows app folder, such as Electron's win-unpacked, into an MSIX package on macOS, Linux or Windows. Needs only Node.js.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/nirajuctech/folder-to-msix.git" },
+  "private": true,
+  "keywords": ["msix", "electron", "windows", "package", "installer", "store"],
+  "main": "src/index.js",
+  "bin": { "folder-to-msix": "bin/folder-to-msix.js" },
+  "files": ["bin", "src", "NOTICE", "CHANGELOG.md"],
+  "engines": { "node": "^20.15.0 || >=22.2.0" },
+  "scripts": { "test": "node --test test/pack.test.js" }
+}

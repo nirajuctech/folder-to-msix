@@ -1,0 +1,23 @@
+{
+  "name": "example-app",
+  "productName": "Example App",
+  "version": "1.0.0",
+  "description": "A window with one sentence, to try folder-to-msix with.",
+  "author": "Example Company",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "folder": "electron-builder --win dir --x64",
+    "msix": "node ../../bin/folder-to-msix.js --config msix.json"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.example.app",
+    "files": ["main.js", "index.html"],
+    "win": { "signExecutable": false }
+  }
+}
