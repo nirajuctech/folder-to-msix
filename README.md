@@ -6,17 +6,20 @@ no Windows SDK, no virtual machine, no other packages.
 It is made for Electron: `electron-builder --win dir` and Electron Forge's `package` leave a folder with the finished
 Windows app, and this tool turns that folder into the `.msix` that the Microsoft Store takes.
 
-> **Not yet verified on Windows.** The packages are checked block by block with this project's own tests, but no package
-> from this tool has been installed on Windows or handed in at the Store so far. The workflow in `.github/workflows`
-> does the installing and starting on Windows; until it has passed, treat this as an early version.
+[![check](https://github.com/nirajuctech/folder-to-msix/actions/workflows/check.yml/badge.svg)](https://github.com/nirajuctech/folder-to-msix/actions/workflows/check.yml)
+
+> **An early version.** With every change, a workflow packs the example app on macOS and on Linux. A Windows Server 2025
+> machine then opens both packages with Microsoft's `makeappx`, signs them with a test certificate, installs them, starts
+> the app and removes it again. Not tried so far: handing a package in at the Microsoft Store, ordinary Windows 10 and
+> 11 computers, and arm64.
 
 ## Install
 
-Node.js 20.15 or newer, or 22.2 or newer. The package is not on npm yet, so use a copy of this repository:
+Node.js 20.15 or newer, or 22.2 or newer. The tool is not on npm yet, so install it from here:
 
 ```bash
-git clone https://github.com/nirajuctech/folder-to-msix
-node folder-to-msix/bin/folder-to-msix.js --help
+npm install --save-dev github:nirajuctech/folder-to-msix
+npx folder-to-msix --help
 ```
 
 ## A complete example
@@ -24,7 +27,8 @@ node folder-to-msix/bin/folder-to-msix.js --help
 `examples/electron` holds a small Electron app. Its build tools want Node.js 22.12 or newer.
 
 ```bash
-cd examples/electron
+git clone https://github.com/nirajuctech/folder-to-msix
+cd folder-to-msix/examples/electron
 npm ci
 npm run folder   # electron-builder makes dist/win-unpacked
 npm run msix     # this tool makes dist/Example-App-1.0.0-x64.msix
@@ -110,7 +114,7 @@ for handing out.
 
 ## Limits
 
-- Not verified on Windows yet, see above.
+- Not tried at the Microsoft Store yet, see above.
 - One app per package; no `.msixbundle`, no signing.
 - No `resources.pri`: one picture per icon, not a set for every screen scale, and no translated names.
 - Startup tasks, protocols, file types and services need your own `manifest`.
